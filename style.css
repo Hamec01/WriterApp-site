@@ -1,0 +1,78 @@
+/* === WriterApp Landing Page Style === */
+body {
+  margin: 0;
+  font-family: "Georgia", "Times New Roman", serif;
+  background-color: #f4ecd8;
+  background-image: url('assets/parchment-bg.jpg');
+  background-size: cover;
+  color: #2a1c10;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+header {
+  text-align: center;
+  padding: 50px 20px 20px 20px;
+  background: rgba(245, 235, 210, 0.85);
+  border-bottom: 2px solid #bca36a;
+}
+
+header h1 {
+  font-size: 3em;
+  color: #513c22;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2em;
+  color: #6b563a;
+}
+
+section {
+  padding: 40px 15%;
+  background: rgba(255, 250, 235, 0.8);
+  border-top: 1px solid #d2bb8e;
+  border-bottom: 1px solid #d2bb8e;
+  margin-bottom: 10px;
+}
+
+section h2 {
+  color: #4b331c;
+  border-left: 6px solid #c4a764;
+  padding-left: 10px;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+ul li {
+  padding: 8px 0;
+  font-size: 1.05em;
+}
+
+.download-btn,
+.feedback-btn {
+  display: inline-block;
+  background: #b38b46;
+  color: #fff;
+  padding: 15px 25px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.download-btn:hover,
+.feedback-btn:hover {
+  background: #967237;
+}
+
+footer {
+  text-align: center;
+  background: #b38b46;
+  color: #fff;
+  padding: 15px;
+  font-size: 0.9em;
+}
