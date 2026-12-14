@@ -1,0 +1,9 @@
+node_modules
+/books/ 
+/dist/
+/dist_electron/
+
+# Local build artifacts and logs
+/*.log
+/*.err
+/WriterApp.zip

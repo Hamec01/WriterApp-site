@@ -1,0 +1,63 @@
+/* Styles for the global ContextMenu component */
+.context-menu {
+  font-family: var(--font-family, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial);
+}
+.context-menu-inner {
+  background: var(--panel-bg);
+  color: var(--text-color);
+  border-radius: var(--radius,8px);
+  box-shadow: 0 8px 24px var(--shadow);
+  min-width: 200px;
+  padding: 6px 6px;
+  border: 1px solid var(--panel-border);
+}
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  font-size: 14px;
+}
+.context-menu-item:hover:not(:disabled), .context-menu-item.focused {
+  background: rgba(127,127,127,0.08);
+}
+.context-menu-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.context-menu-sep {
+  height: 1px;
+  margin: 6px 0;
+  background: var(--panel-border);
+}
+.context-menu-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.context-menu-shortcut {
+  margin-left: 12px;
+  color: var(--muted-text);
+  font-size: 12px;
+}
+
+.context-menu-submenu-arrow {
+  width: 18px;
+  text-align: center;
+  color: rgba(0,0,0,0.55);
+}
+
+.context-submenu {
+  /* ensure submenu has its own stacking context and small margin */
+  pointer-events: auto;
+  min-width: 160px;
+}
+
+/* Theme variables handle dark/light automatically */

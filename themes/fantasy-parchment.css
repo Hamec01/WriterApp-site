@@ -1,0 +1,17 @@
+/* fantasy-parchment.css — старая бумага и магия хроник */
+html[data-theme="fantasy-parchment"],
+body[data-theme="fantasy-parchment"] {
+  --bg-color: #f7f2e8;
+  --text-color: #2c1a0d;
+  --panel-bg: #e4d7c5;
+  --panel-border: #d1bfa3;
+  --muted-text: #8e7b68;
+  --accent: #c49b66;
+  --shadow: rgba(89, 56, 23, 0.18);
+  --font-family: "Cormorant Garamond", "Forum", Georgia, serif;
+}
+
+/* Лёгкая виньетка по краям */
+body[data-theme="fantasy-parchment"] .app-layout {
+  box-shadow: inset 0 0 160px rgba(0,0,0,0.10);
+}

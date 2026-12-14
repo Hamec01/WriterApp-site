@@ -1,0 +1,14 @@
+/* comic.css — комикс-стиль */
+html[data-theme="comic"],
+body[data-theme="comic"] {
+  --bg-color: #f7d773;
+  --panel-bg: #ffecb3;
+  --text-color: #3a2103;
+  --accent: #f36f21;
+  --border-color: #000000;
+  --panel-border: #000000;
+  --muted-text: #6b5b3a;
+  /* Prefer a comic-like font; on Windows 'Comic Sans MS' exists; fall back to Comic Neue if present, then UI sans */
+  --font-family: "Comic Sans MS", "Comic Neue", "Segoe UI", Arial, sans-serif;
+  --shadow: rgba(0,0,0,0.25);
+}

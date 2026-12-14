@@ -1,0 +1,15 @@
+/* old-monastery.css — средневековые рукописи */
+html[data-theme="old-monastery"],
+body[data-theme="old-monastery"] {
+  --bg-color: #f4f1ec;
+  --text-color: #3a2b1a;
+  --panel-bg: #e6ddd0;
+  --panel-border: #b59b81;
+  --muted-text: #7e6a55;
+  --accent: #7b532c;
+  --shadow: rgba(58, 43, 26, 0.18);
+  --font-family: "EB Garamond", "Uncial Antiqua", Georgia, serif;
+}
+
+/* Курсор и выделение под тему */
+body[data-theme="old-monastery"] ::selection { background: rgba(123, 83, 44, 0.25); }

@@ -1,0 +1,13 @@
+/* dark-fantasy.css — тёмное фэнтези */
+html[data-theme="dark-fantasy"],
+body[data-theme="dark-fantasy"] {
+  --bg-color: #1b1a17;
+  --panel-bg: #2a2622;
+  --text-color: #d9c8a1;
+  --accent: #a37c3e;
+  --border-color: #3b2f26;
+  --panel-border: #3b2f26;
+  --muted-text: #8aa0b6;
+  --font-family: "Cormorant Garamond", "Oranienbaum", Georgia, serif;
+  --shadow: rgba(163, 124, 62, 0.18);
+}

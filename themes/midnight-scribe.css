@@ -1,0 +1,15 @@
+/* midnight-scribe.css — тёмно-синяя ночь и серебряные буквы */
+html[data-theme="midnight-scribe"],
+body[data-theme="midnight-scribe"] {
+  --bg-color: #0f141a;
+  --text-color: #cdd6e0;
+  --panel-bg: #1a222d;
+  --panel-border: #243141;
+  --muted-text: #9aa8b9;
+  --accent: #5a9ad6;
+  --shadow: rgba(0, 20, 40, 0.35);
+  --font-family: "Spectral", "Raleway", system-ui, serif;
+}
+
+/* Курсор и выделение под тему */
+body[data-theme="midnight-scribe"] ::selection { background: rgba(90, 154, 214, 0.35); }

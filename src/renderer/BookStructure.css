@@ -1,0 +1,227 @@
+/* ===========================
+   Стили для модалки и кнопок
+   =========================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  animation: fadeIn 0.25s ease forwards;
+  /* allow overlay to scroll if modal is taller than viewport, but prevent body scroll */
+  overflow: auto;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--panel-bg);
+  color: var(--text-color);
+  border-radius: var(--radius,8px);
+  padding: 20px 24px;
+  box-shadow: 0 4px 12px var(--shadow);
+  border: 1px solid var(--panel-border);
+  min-width: 300px;
+  max-width: min(90vw, 600px);
+  max-height: 90vh;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform: translateY(-10px);
+  opacity: 0;
+  animation: slideIn 0.3s ease forwards;
+  overflow-y: auto;
+}
+
+/* Make modal contents responsive and prevent children from forcing horizontal overflow */
+.modal {
+  box-sizing: border-box;
+  width: 100%; /* allow max-width to constrain actual width */
+}
+
+.modal * { box-sizing: inherit; }
+
+.modal img { max-width: 100%; height: auto; display: block; }
+.modal input[type="file"] { max-width: 100%; }
+.modal textarea, .modal input, .modal select { max-width: 100%; box-sizing: border-box; }
+
+/* Wrap inline flex rows inside modals so right-column blocks don't overflow viewport */
+.modal div[style*="display:flex"] {
+  flex-wrap: wrap;
+}
+
+/* Footer/button area in modals */
+.modal .modal-buttons, .modal .modal-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.modal input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius,4px);
+  background: var(--panel-bg);
+  color: var(--text-color);
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+
+.modal input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.modal button {
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+
+.modal button:first-of-type {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  color: var(--text-color);
+}
+
+.modal button:last-of-type {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+}
+
+.modal button:last-of-type:hover {
+  background: #27ae60;
+}
+
+.modal button:active {
+  transform: scale(0.98);
+}
+
+.modal h3 {
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-color);
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Context menu */
+.context-menu {
+  background: transparent;
+}
+.context-menu-inner {
+  background: var(--panel-bg, #fff);
+  border: 1px solid var(--panel-border, #ddd);
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  padding: 6px;
+  min-width: 160px;
+}
+.context-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+.context-menu-item:hover {
+  background: rgba(0,0,0,0.04);
+}
+.context-menu-item:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.context-menu-item.focused {
+  background: rgba(0,0,0,0.06);
+}
+
+/* ================================
+   Book Structure (left column) UI
+   ================================ */
+
+.book-structure-container {
+  padding: 8px;
+}
+
+.chapter-node {
+  /* Use themed panel background instead of hardcoded parchment color */
+  background: var(--panel-bg);
+  border: 1px solid color-mix(in srgb, var(--panel-border) 60%, #0000);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s ease;
+}
+.chapter-node:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,0.12); }
+
+.chapter-node > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chapter-node strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.chapter-controls {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.scene-node {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:6px 8px;
+  margin:6px 0;
+  border-radius:6px;
+}
+.scene-node:hover { background: color-mix(in srgb, var(--text-color) 6%, transparent); }
+
+.chapter-node .scene-list { margin-left: 12px; margin-top: 8px; }
+
+/* action buttons placed at the right side inside chapter header */
+.chapter-node button { font-size: 12px; padding:4px 8px; border-radius:6px; border:1px solid var(--panel-border); background: transparent; cursor:pointer; }
+
+/* Writing session card (left column) */
+.writing-session {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 8px 18px var(--shadow);
+}
+

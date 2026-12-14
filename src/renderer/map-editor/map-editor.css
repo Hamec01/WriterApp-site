@@ -1,0 +1,45 @@
+.map-editor-root { display: flex; height: 100%; width: 100%; }
+.map-editor-left { width: 260px; border-right: 1px solid var(--panel-border); background: var(--panel-bg); overflow: auto; }
+.map-editor-right { width: 340px; border-left: 1px solid var(--panel-border); background: var(--panel-bg); overflow: auto; }
+.map-editor-center { flex: 1; display: flex; flex-direction: column; background: var(--bg-color); }
+.me-left-panel { padding: 12px; }
+.me-section { margin-bottom: 12px; }
+.me-canvas-area { display: flex; flex-direction: column; height: 100%; }
+.me-canvas-stage { flex: 1; width: 100%; height: 100%; overflow: auto; position: relative; }
+.me-canvas-placeholder { width: 70%; height: 70%; border: 1px dashed var(--panel-border); background: white; border-radius: 8px; }
+.me-right-panel { display: flex; flex-direction: column; height: 100%; }
+.me-right-tabs { display: flex; gap: 8px; padding: 8px; border-bottom: 1px solid var(--panel-border); }
+.me-right-content { padding: 12px; overflow: auto; }
+
+/* tooltip parchment style */
+.me-tooltip {
+	background: #fff8e1;
+	border: 1px solid #d2c198;
+	padding: 8px 10px;
+	border-radius: 6px;
+	box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+	transition: opacity 160ms ease, transform 180ms ease;
+	opacity: 0;
+	transform: translateY(6px) scale(0.98);
+	will-change: opacity, transform;
+}
+
+.me-tooltip.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.me-kb-item { display:flex; align-items:center; gap:8px; padding:6px; border-radius:6px; cursor:grab }
+.me-kb-item:hover { background: rgba(0,0,0,0.03); transform: translateY(-1px); }
+.me-kb-color { width: 12px; height: 12px; border-radius: 3px; }
+
+/* subtle shadow for active objects when selected */
+.me-selected-shadow { filter: drop-shadow(0 6px 14px rgba(0,0,0,0.12)); }
+
+/* toolbar polish */
+.map-toolbar button.active { box-shadow: 0 6px 18px rgba(0,0,0,0.12); transform: translateY(-1px); }
+
+/* canvas framing */
+.me-canvas-stage { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02)); border-radius: 6px; overflow: hidden; }
+
+.me-toast { background: rgba(30,30,30,0.96); color: #fff; padding: 8px 12px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.28); }

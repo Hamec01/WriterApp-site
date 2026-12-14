@@ -1,0 +1,207 @@
+/* ============================================================
+  🌗  GLOBAL THEME SYSTEM + LAYOUT
+  ============================================================ */
+
+/* IMPORTANT:
+   - All theme @import statements MUST stay at the very top of this file, BEFORE any other rules.
+   - When adding a new theme file, add another @import here and define variables in src/themes/<name>.css
+   - Themes are activated via [data-theme="<name>"] on <html>/<body>.
+*/
+/* Load local fonts first (must be before any other rules) */
+@import url("./assets/fonts/fonts.css");
+@import url("../themes/classic.css");
+@import url("../themes/dark.css");
+@import url("../themes/fantasy.css");
+@import url("../themes/dark-fantasy.css");
+@import url("../themes/comic.css");
+@import url("../../themes/fantasy-parchment.css");
+@import url("../../themes/midnight-scribe.css");
+@import url("../../themes/old-monastery.css");
+@import url("../../themes/ash-ink.css");
+@import url("../../themes/crimson-tales.css");
+
+/* Ensure the app itself owns scrolling, not the page */
+html, body, #root {
+  height: 100%;
+  overflow: hidden; /* prevent outer page scroll */
+}
+
+/* Ensure form controls inherit theme fonts */
+button, input, select, textarea { font-family: inherit; }
+/* In some environments form controls ignore inherit — enforce within the app root */
+.app-layout, .left-pane, .center-pane, .right-pane { font-family: var(--font-family, var(--font-main)); }
+.app-layout button, .app-layout input, .app-layout select, .app-layout textarea { font-family: var(--font-family, var(--font-main)) !important; }
+.app-layout option { font-family: var(--font-family, var(--font-main)) !important; }
+
+/*
+  Theme contract (CSS variables):
+  --bg-color          : app background
+  --text-color        : primary text color
+  --panel-bg          : panels/cards background
+  --panel-border      : panel borders
+  --muted-text        : secondary text
+  --accent            : accent color for actions
+  --shadow            : drop shadow color
+  --font-main         : base font stack
+  --radius            : default border-radius
+
+  Additionally, we map Home.css expectations:
+  --panel (-> --panel-bg), --border (-> --panel-border), --muted (-> --muted-text)
+*/
+
+:root {
+  --bg-color: #f7f7f9;
+  --text-color: #1f2328;
+  --panel-bg: #ffffff;
+  --panel-border: #e5e7eb;
+  --muted-text: #6b7280;
+  --accent: #3b82f6; /* blue */
+  --shadow: rgba(2, 8, 23, 0.12);
+  --font-main: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --radius: 12px;
+
+  /* Home.css variable mapping */
+  --panel: var(--panel-bg);
+  --border: var(--panel-border);
+  --muted: var(--muted-text);
+}
+
+/* Old built-in theme blocks removed — using imported theme files instead */
+
+/* === Общий Layout === */
+html, body { margin: 0; }
+#root { height: 100%; }
+.app-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) 320px;
+  grid-template-rows: 1fr auto; /* content + status bar */
+  height: 100vh;
+  overflow: hidden; /* prevent outer scrolling; panes will scroll internally */
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family, var(--font-main));
+  gap: 0;
+}
+
+/* === Панели === */
+.left-pane,
+.center-pane,
+.right-pane {
+  height: auto;      /* take available height from grid row */
+  min-height: 0;     /* allow internal scroll instead of expanding grid */
+  background: var(--panel-bg);
+  border-color: var(--panel-border);
+  color: var(--text-color);
+  transition: background 0.3s ease, color 0.3s ease;
+  box-sizing: border-box;
+  /* Override: Don't set overflow-y here; let individual panes control it */
+}
+
+/* Левая панель */
+.left-pane {
+  grid-column: 1;
+  grid-row: 1;
+  width: 320px;
+  overflow-y: auto;
+  border-right: 1px solid var(--panel-border);
+  position: relative;
+  /* Subtle inner shadow on the edge to separate from center */
+  box-shadow: inset -16px 0 24px -18px var(--edge-shade);
+}
+
+/* Центральная панель */
+.center-pane {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Правая панель */
+.right-pane {
+  grid-column: 3;
+  grid-row: 1;
+  width: 320px;
+  overflow-y: auto;
+  border-left: 1px solid var(--panel-border);
+  position: relative;
+  /* Subtle inner shadow on the edge to separate from center */
+  box-shadow: inset 16px 0 24px -18px var(--edge-shade);
+}
+
+/* === Скролл внутри панелей === */
+.left-pane::-webkit-scrollbar,
+.center-pane::-webkit-scrollbar,
+.right-pane::-webkit-scrollbar {
+  width: 8px;
+}
+
+.left-pane::-webkit-scrollbar-thumb,
+.center-pane::-webkit-scrollbar-thumb,
+.right-pane::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 120, 0.25);
+  border-radius: 4px;
+}
+
+/* === Плавный переход при смене темы === */
+body {
+  transition: background 0.4s ease, color 0.4s ease;
+  /* Prefer theme-provided family directly; fallback to mapped --font-main */
+  font-family: var(--font-family, var(--font-main));
+  /* Ensure the document background follows the active theme when app layout isn't mounted (e.g., Home screen) */
+  background: var(--bg-color);
+}
+
+/* Reflect unified --border-color into legacy --panel-border whenever a theme is applied
+   and map theme --font-family into existing --font-main used across styles */
+body[data-theme],
+html[data-theme] {
+  --panel-border: var(--border-color, var(--panel-border));
+  --font-main: var(--font-family, var(--font-main));
+  --muted-text: var(--muted, var(--muted-text));
+  /* Shade used to visually separate columns; derived from text color for adaptive contrast */
+  --edge-shade: color-mix(in srgb, var(--text-color) 22%, transparent);
+}
+
+/* Utility: interactive controls themed */
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-bg);
+  color: var(--text-color);
+  border-radius: 8px;
+  padding: 4px 8px;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+.theme-switcher select {
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+}
+
+/* Material Symbols Icons */
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* imports moved to top per CSS spec */
+

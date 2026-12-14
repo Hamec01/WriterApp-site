@@ -1,0 +1,61 @@
+/* Простые стили для грамматических ошибок */
+.grammar-error {
+  text-decoration: underline wavy red !important;
+  text-decoration-thickness: 2px !important;
+  text-decoration-skip-ink: none !important;
+  cursor: pointer !important;
+  background: transparent !important;
+}
+
+/* ProseMirror специфичные стили */
+.ProseMirror .grammar-error,
+[data-pm-slice] .grammar-error,
+.editor-page .grammar-error,
+span.grammar-error {
+  text-decoration: underline wavy red !important;
+  text-decoration-thickness: 2px !important;
+  text-decoration-skip-ink: none !important;
+  cursor: pointer !important;
+  background: transparent !important;
+}
+
+/* Глобальные стили для всех элементов с классом grammar-error */
+*[class*="grammar-error"] {
+  text-decoration: underline wavy red !important;
+  text-decoration-thickness: 2px !important;
+}
+
+/* Fallback - красный фон для тестирования */
+.grammar-error-test {
+  background-color: rgba(255, 0, 0, 0.3) !important;
+  border-bottom: 2px solid red !important;
+}
+
+.grammar-error:hover {
+  background-color: rgba(255, 0, 0, 0.1);
+  border-radius: 2px;
+}
+
+/* Контекстное меню для исправлений */
+.grammar-context-menu {
+  position: fixed;
+  background: var(--panel-bg, white);
+  border: 1px solid var(--panel-border, #ccc);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  padding: 4px 0;
+  z-index: 1000;
+  font-size: 13px;
+  min-width: 120px;
+  color: var(--text-color, #333);
+}
+
+.grammar-context-menu .menu-item {
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.grammar-context-menu .menu-item:hover {
+  background-color: var(--accent, #f0f0f0);
+}

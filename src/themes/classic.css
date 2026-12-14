@@ -1,0 +1,185 @@
+/* classic.css — светлая классическая тема */
+html[data-theme="classic"],
+body[data-theme="classic"] {
+  --bg-color: #ffffff;
+  --panel-bg: #f8f9fa;
+  --text-color: #212529;
+  --accent: #0d6efd; /* более яркий синий */
+  --border-color: #dee2e6;
+  --panel-border: #ced4da;
+  --muted-text: #6c757d;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow: rgba(0,0,0,0.15);
+  
+  /* Дополнительные переменные для улучшения читаемости */
+  --editor-bg: #ffffff;
+  --editor-text: #212529;
+  --highlight-bg: #fff3cd;
+  --highlight-border: #ffeaa7;
+  --success-color: #198754;
+  --warning-color: #fd7e14;
+  --danger-color: #dc3545;
+  --info-color: #0dcaf0;
+}
+
+/* Улучшение читаемости текста в редакторе */
+html[data-theme="classic"] .ProseMirror {
+  background-color: var(--editor-bg);
+  color: var(--editor-text);
+  line-height: 1.6;
+  font-size: 16px;
+  padding: 20px;
+}
+
+/* Лучший контраст для панелей */
+html[data-theme="classic"] .panel,
+html[data-theme="classic"] .sidebar,
+html[data-theme="classic"] .knowledge-base {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+/* Улучшение кнопок */
+html[data-theme="classic"] button {
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+html[data-theme="classic"] button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+/* Лучший контраст для заголовков */
+html[data-theme="classic"] h1, 
+html[data-theme="classic"] h2, 
+html[data-theme="classic"] h3, 
+html[data-theme="classic"] h4, 
+html[data-theme="classic"] h5, 
+html[data-theme="classic"] h6 {
+  color: var(--text-color);
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+/* Улучшение ссылок */
+html[data-theme="classic"] a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+html[data-theme="classic"] a:hover {
+  color: #0a58ca;
+  text-decoration: underline;
+}
+
+/* Улучшение форм */
+html[data-theme="classic"] input,
+html[data-theme="classic"] textarea,
+html[data-theme="classic"] select {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-theme="classic"] input:focus,
+html[data-theme="classic"] textarea:focus,
+html[data-theme="classic"] select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+}
+
+/* Улучшение списков */
+html[data-theme="classic"] ul,
+html[data-theme="classic"] ol {
+  line-height: 1.6;
+  margin-bottom: 1em;
+}
+
+/* Лучший контраст для разделителей */
+html[data-theme="classic"] hr {
+  border: none;
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 1.5em 0;
+}
+
+/* Улучшение карточек и модальных окон */
+html[data-theme="classic"] .modal,
+html[data-theme="classic"] .card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px var(--shadow);
+}
+
+/* Улучшение статус-бара */
+html[data-theme="classic"] .status-bar {
+  background-color: var(--panel-bg);
+  border-top: 1px solid var(--panel-border);
+  padding: 8px 16px;
+  font-size: 13px;
+  color: var(--muted-text);
+}
+
+/* Лучше видимые прогресс-бары */
+html[data-theme="classic"] .progress-bar {
+  background-color: var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+html[data-theme="classic"] .progress-bar-fill {
+  background-color: var(--accent);
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+/* Улучшение меню */
+html[data-theme="classic"] .menu,
+html[data-theme="classic"] .dropdown {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+html[data-theme="classic"] .menu-item:hover {
+  background-color: #f8f9fa;
+}
+
+/* Чёткие границы для структуры книги */
+html[data-theme="classic"] .book-structure {
+  background-color: var(--panel-bg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+html[data-theme="classic"] .book-structure .chapter,
+html[data-theme="classic"] .book-structure .scene {
+  padding: 8px 12px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+html[data-theme="classic"] .book-structure .chapter:hover,
+html[data-theme="classic"] .book-structure .scene:hover {
+  background-color: #f8f9fa;
+  border-color: var(--border-color);
+}
+
+html[data-theme="classic"] .book-structure .active {
+  background-color: rgba(13, 110, 253, 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 500;
+}

@@ -1,0 +1,15 @@
+/* fantasy.css — фэнтези (пергамент) */
+html[data-theme="fantasy"],
+body[data-theme="fantasy"] {
+  /* песочно-золотой фон, панели светлые пергаментные */
+  --bg-color: #efe2c3;
+  --panel-bg: #fff7e6;
+  --text-color: #3b2b1b;
+  --accent: #b68d40;
+  --border-color: #cfae70;
+  --panel-border: #cfae70;
+  --muted-text: #7a6b5b;
+  /* Prefer real handwritten fonts if available locally, then fall back */
+  --font-family: "Marck Script", "Caveat", "Forum", "Cormorant Garamond", Georgia, serif;
+  --shadow: rgba(181, 140, 60, 0.22);
+}

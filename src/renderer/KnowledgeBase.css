@@ -1,0 +1,94 @@
+/* === src/renderer/KnowledgeBase.css === */
+
+.knowledge-base {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: transparent;
+  padding: 0;
+  overflow: visible;
+}
+
+.kb-category {
+  margin-bottom: 16px;
+}
+
+.kb-category h3 {
+  font-family: var(--font-family, var(--font-main));
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.kb-item {
+  padding: 6px 10px;
+  background: color-mix(in srgb, var(--panel-bg) 92%, var(--text-color) 8%);
+  border-radius: 8px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.kb-item:hover {
+  background: color-mix(in srgb, var(--panel-bg) 86%, var(--text-color) 14%);
+}
+
+.kb-add-button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: opacity 0.2s;
+}
+
+.kb-add-button:hover {
+  opacity: 0.85;
+}
+
+/* Accordion styles */
+.kb-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kb-category {
+  overflow: visible;
+}
+.kb-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-bg);
+  color: var(--text-color);
+}
+.kb-category-title { display:flex; gap:8px; align-items:center }
+.kb-fold-icon { font-size:14px }
+.kb-category-list {
+  overflow: visible; /* let content grow naturally */
+  transition: none;  /* no height animation to avoid clipping */
+}
+.kb-category-list[data-open="1"] { padding: 8px }
+.kb-category-item { display:flex; align-items:center; gap:8px; padding:6px 4px }
+.kb-item-thumb { width:28px; height:28px; object-fit:cover; border-radius:4px }
+.kb-item-title { flex:1 }
+.kb-item-actions { display:flex; gap:6px }
+.kb-action-btn { padding:4px 8px }
+.kb-action-delete { color: red }
+
+.kb-item-highlight {
+  animation: kbHighlight 900ms ease-in-out;
+}
+
+@keyframes kbHighlight {
+  0% { background-color: #fff8c4; }
+  60% { background-color: #fff8c4; }
+  100% { background-color: transparent; }
+}
+

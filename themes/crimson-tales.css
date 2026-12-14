@@ -1,0 +1,22 @@
+/* crimson-tales.css — красное вино и свечи */
+html[data-theme="crimson-tales"],
+body[data-theme="crimson-tales"] {
+  --bg-color: #1b0000;
+  --text-color: #f3e2dc;
+  --panel-bg: #2a0909;
+  --panel-border: #502020;
+  --muted-text: #d8c0bb;
+  --accent: #b42222;
+  --shadow: rgba(176, 30, 30, 0.28);
+  --font-family: "Playfair Display", "Cardo", Georgia, serif;
+}
+
+/* Лёгкие блики панелей и свечение акцентов */
+body[data-theme="crimson-tales"] .left-pane,
+body[data-theme="crimson-tales"] .right-pane {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 16px var(--shadow);
+}
+body[data-theme="crimson-tales"] .app-layout a,
+body[data-theme="crimson-tales"] .app-layout button:hover {
+  box-shadow: 0 0 0 2px rgba(180, 34, 34, 0.35);
+}
